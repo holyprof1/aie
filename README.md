@@ -1,74 +1,78 @@
 # Atlantic Imports & Exports Limited Website
 
-Static multi-page website for Atlantic Imports & Exports Limited (AIE), built for `https://www.aie.ng`.
+Premium one-page corporate website for Atlantic Imports & Exports Limited (AIE), built for `https://www.aie.ng`.
 
-## Description
+## Overview
 
-This project delivers a professional, mobile-first company website for AIE with:
+This project is a fast static website built around a single polished `index.html`
+experience with anchored sections for:
 
-- Home, About, Services, Projects, Partners, Contact, Privacy Policy and Terms of Use pages
-- Shared styling and JavaScript for a fast static deployment
-- SEO-focused metadata, canonicals, Open Graph tags and JSON-LD schema
-- `robots.txt` and `sitemap.xml`
-- Accessible navigation, focus states and mobile menu behavior
-- Conservative project and partner presentation without unsupported claims
+- Home
+- About
+- Services
+- Projects
+- Team
+- Partners
+- Contact
+
+Supporting legal pages remain:
+
+- `privacy.html`
+- `terms.html`
+
+## Design direction
+
+The site follows a one-page company profile approach using:
+
+- Deep blue, gold and white AIE brand colors
+- Large editorial typography
+- Strong geometric section composition
+- Minimal, non-generic interaction design
+- Real source material where available
 
 ## Local preview
 
-Open `index.html` directly in a browser for a quick preview, or serve the folder locally:
+Any simple static server will work. For example, using Node:
 
 ```powershell
-python -m http.server 8080
+npx serve .
 ```
 
-Then visit `http://localhost:8080`.
-
-## Deployment notes
-
-- Deploy the repository as a static site to your preferred host.
-- Point the production domain to `https://www.aie.ng`.
-- Keep the canonical URLs aligned with the live domain.
-- Replace placeholder project visuals with approved AIE photography when available.
-- Replace partner placeholder cards with approved logos only after permission and asset confirmation.
+Then open the local URL shown in the terminal.
 
 ## File structure
 
 ```text
 .
 |-- index.html
-|-- about.html
-|-- services.html
-|-- projects.html
-|-- partners.html
-|-- contact.html
 |-- privacy.html
 |-- terms.html
 |-- robots.txt
 |-- sitemap.xml
+|-- README.md
 |-- assets/
 |   |-- css/styles.css
 |   |-- js/main.js
 |   `-- images/
 |       |-- aie-brand.png
-|       |-- favicon.svg
-|       `-- projects/
+|       |-- aie-operations.jpeg
+|       `-- favicon.svg
+`-- source-material/
 ```
 
-## SEO checklist completed
+## SEO included
 
-- Unique page titles and meta descriptions
-- Canonical tags on all pages
+- Unique homepage title and meta description
+- Canonical URL for homepage
 - Open Graph and Twitter metadata
-- JSON-LD schema for organization, local business, services and breadcrumbs
-- Semantic page structure with one `h1` per page
-- Descriptive image `alt` text
-- `robots.txt` added
-- `sitemap.xml` added
-- Internal page linking added
-- Local SEO references to Magboro, Ogun State, Lagos and Nigeria
+- JSON-LD LocalBusiness schema
+- `robots.txt`
+- `sitemap.xml`
+- Semantic section structure
+- Natural local keyword targeting for Magboro, Ogun State and Nigeria
 
-## Maintenance notes
+## Notes
 
-- Update `sitemap.xml` when page URLs change.
-- Refresh legal pages if privacy or usage terms change.
-- Keep contact details in sync across all pages and schema blocks.
+- The main user experience is intentionally one-page.
+- Legal pages are kept simple and linked from the footer only.
+- Real partner logos can be added later once approved assets are available.

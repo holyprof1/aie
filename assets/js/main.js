@@ -1,10 +1,11 @@
 const siteHeader = document.querySelector("[data-site-header]");
 const menuButton = document.querySelector("[data-menu-button]");
 const navMenu = document.querySelector("[data-nav-menu]");
+const sectionLinks = document.querySelectorAll("[data-section-link]");
 
 if (siteHeader) {
   const updateHeader = () => {
-    siteHeader.classList.toggle("scrolled", window.scrollY > 10);
+    siteHeader.classList.toggle("scrolled", window.scrollY > 18);
   };
 
   updateHeader();
@@ -23,10 +24,6 @@ if (menuButton && navMenu) {
     setMenuState(!isOpen);
   });
 
-  navMenu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setMenuState(false));
-  });
-
   document.addEventListener("click", (event) => {
     if (!navMenu.contains(event.target) && !menuButton.contains(event.target)) {
       setMenuState(false);
@@ -40,22 +37,79 @@ if (menuButton && navMenu) {
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 860) {
+    if (window.innerWidth > 900) {
       setMenuState(false);
     }
   });
 }
 
-const currentFile = (() => {
-  const path = window.location.pathname.split("/").pop();
-  return path && path.length > 0 ? path : "index.html";
-})();
+const scrollToSection = (targetId) => {
+  const target = document.querySelector(targetId);
+  if (!target) return;
 
-document.querySelectorAll("[data-page]").forEach((link) => {
-  if (link.getAttribute("data-page") === currentFile) {
-    link.setAttribute("aria-current", "page");
-  }
+  const headerOffset = siteHeader ? siteHeader.offsetHeight : 0;
+  const top =
+    target.getBoundingClientRect().top + window.scrollY - headerOffset + 1;
+  window.scrollTo({ top, behavior: "smooth" });
+};
+
+sectionLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const targetId = link.getAttribute("href");
+    if (!targetId || !targetId.startsWith("#")) return;
+    const target = document.querySelector(targetId);
+    if (!target) return;
+
+    event.preventDefault();
+    scrollToSection(targetId);
+    if (menuButton && navMenu) {
+      menuButton.classList.remove("active");
+      menuButton.setAttribute("aria-expanded", "false");
+      navMenu.classList.remove("open");
+    }
+  });
 });
+
+const sectionIds = [
+  "#home",
+  "#about",
+  "#services",
+  "#projects",
+  "#team",
+  "#partners",
+  "#contact",
+];
+const navAnchors = [
+  ...document.querySelectorAll(".nav-menu a[data-section-link]"),
+];
+
+if ("IntersectionObserver" in window && navAnchors.length > 0) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const activeId = `#${entry.target.id}`;
+        navAnchors.forEach((anchor) => {
+          anchor.classList.toggle(
+            "is-active",
+            anchor.getAttribute("href") === activeId,
+          );
+        });
+      });
+    },
+    {
+      threshold: 0.45,
+      rootMargin: "-15% 0px -40% 0px",
+    },
+  );
+
+  sectionIds.forEach((id) => {
+    const section = document.querySelector(id);
+    if (section) {
+      sectionObserver.observe(section);
+    }
+  });
+}
 
 const revealItems = document.querySelectorAll(".reveal");
 
@@ -63,14 +117,13 @@ if ("IntersectionObserver" in window && revealItems.length > 0) {
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
       });
     },
     {
-      threshold: 0.12,
+      threshold: 0.14,
       rootMargin: "0px 0px -40px 0px",
     },
   );
@@ -79,23 +132,6 @@ if ("IntersectionObserver" in window && revealItems.length > 0) {
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
-
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", (event) => {
-    const targetId = anchor.getAttribute("href");
-    if (!targetId || targetId === "#") {
-      return;
-    }
-
-    const target = document.querySelector(targetId);
-    if (!target) {
-      return;
-    }
-
-    event.preventDefault();
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-});
 
 document.querySelectorAll("[data-mailto-form]").forEach((form) => {
   form.addEventListener("submit", (event) => {
